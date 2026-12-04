@@ -1,0 +1,23 @@
+# Zugangsdaten und lokale Konfiguration
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Logs und Laufzeitdaten
+*.log
+/log/
+/tmp/
+
+# Editor und Betriebssystem
+.DS_Store
+Thumbs.db
+/.idea/
+/.vscode/
+/.nova/
+/.junie/
+
+# Abhängigkeiten
+/vendor/
+/node_modules/

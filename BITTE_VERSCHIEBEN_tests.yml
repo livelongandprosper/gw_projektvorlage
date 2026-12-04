@@ -1,0 +1,34 @@
+# Automatischer Testlauf: bei jedem Push und Pull Request, auf Linux und macOS.
+# macOS ist dabei, weil dort eine alte Bash (3.2) und BSD-Werkzeuge laufen - Unterschiede fallen so sofort auf.
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - name: Code auschecken
+        uses: actions/checkout@v4
+
+      # Hier bei Bedarf Voraussetzungen einrichten (Datenbank, PHP, Node ...).
+      # Was hier fehlt, führt unten zu übersprungenen Tests - und mit STRICT=1 zu einem roten Lauf.
+
+      - name: Tests ausführen
+        env:
+          STRICT: "1"
+        run: |
+          chmod +x tests/run_tests.sh tests/test_*.sh
+          ./tests/run_tests.sh
